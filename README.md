@@ -2,7 +2,7 @@
 
 <img width="1920" height="938" alt="image" src="https://github.com/user-attachments/assets/47749d53-2093-4ab0-8ac2-8fad4f45957b" />
 
-a small c99 pseudo-random number library built on [pcg32](https://pcg-random.org/), with a gaussian generator based on the Irwin–Hall (central limit) approximation, plus two demo programs: a histogram/statistics check and a random-pixel image generator.
+a small c99 pseudo-random number library built on [pcg32](https://pcg-random.org/), with a gaussian generator based on the [irwin–hall (central limit) approximation](https://en.wikipedia.org/wiki/Irwin%E2%80%93Hall_distribution), plus two demo programs: a histogram/statistics check and a random-pixel image generator.
 
 - pcg32 (xsh-rr variant) as the core uniform generator, with per-instance state `pcg32_random_t` and a global default instance `pcg32_global`.
 - uniform floats in `[0, 1)` via `rndg_f()`.
@@ -18,7 +18,7 @@ a small c99 pseudo-random number library built on [pcg32](https://pcg-random.org
 
 each `.c` file that contains a `main()` is a standalone program. do not link `main.c` and `rndg_image.c` together.
 
-| Command | Action |
+| command | action |
 |---|---|
 | `make` or `make all` | builds `bin/main` and `bin/rndg`. |
 | `make run` | builds and runs `bin/main` (distribution demo). |
@@ -62,9 +62,13 @@ rndg_seed(seed, seq);   // seeds the global generator pcg32_global
 
 `rndg_norm_n(n)` sums `n` uniform samples and standardizes the result:
 
-<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/f299cfbe-c9c5-4016-9e2e-044e0cb01726" />
+<img width="260" alt="image" src="https://github.com/user-attachments/assets/2abaea92-29ef-4f00-952c-ed47ab229ca9" />
+
 
 since `e[s] = n/2` and `var[s] = n/12`, `z` has mean 0 and variance 1. the result converges to N(0, 1) as `n` grows, but the tails are truncated at `±sqrt(3n)`. Larger `n` costs more time per sample. Values around 12 to 16 are usually enough for statistical work where the tails are unimportant.
+
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/68f2e0f6-c5d5-478a-8d90-fdc180c9ea1f" />
+
 
 ### example
 
